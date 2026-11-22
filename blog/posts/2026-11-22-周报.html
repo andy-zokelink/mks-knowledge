@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学术前沿周报 · 2026年11月第3周 — 阿森智库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Serif SC','STSong','Songti SC',serif;background:#faf6f0;color:#3d2f2f;line-height:1.85;padding:20px}
+article{max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:40px 48px;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+h1{font-size:28px;color:#6a3e1e;margin-bottom:8px}
+.meta{color:#9b8c7c;font-size:14px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid #e8d5c4}
+.content h1{font-size:24px;color:#6a3e1e;margin:0 0 16px}
+.content h2{font-size:20px;color:#8b5e3c;margin:28px 0 12px}
+.content h3{font-size:17px;color:#6a3e1e;margin:20px 0 8px}
+.content p{margin-bottom:14px}
+.content ul,.content ol{margin-bottom:14px;padding-left:24px}
+.content li{margin-bottom:6px}
+.content blockquote{border-left:3px solid #c9a87c;padding:8px 16px;margin:16px 0;color:#6b5b5b;background:#fdf8f2;border-radius:0 6px 6px 0}
+.content code{background:#f0e8dc;padding:2px 6px;border-radius:4px;font-size:.9em}
+.content pre{background:#2d2418;color:#e8dcc8;padding:16px 20px;border-radius:8px;overflow-x:auto;margin-bottom:14px;font-size:14px;line-height:1.5}
+.content a{color:#c0392b;text-decoration:none}
+.content a:hover{text-decoration:underline}
+.content table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.content th,.content td{border:1px solid #e8d5c4;padding:8px 12px;text-align:left;font-size:14px}
+.content th{background:#fdf6ec;font-weight:600}
+.content img{max-width:100%;border-radius:8px}
+.back{margin-top:40px;padding-top:16px;border-top:1px solid #e8d5c4}
+.back a{color:#9b8c7c;font-size:14px;text-decoration:none}
+.back a:hover{color:#6a3e1e}
+@media(max-width:600px){
+  article{padding:24px 20px}
+  h1{font-size:22px}
+  .content table{font-size:12px}
+}
+</style>
+<article>
+<h1>学术前沿周报 · 2026年11月第3周</h1>
+<div class="meta">学术前沿周报 · 2026-11-22 · 阿森智库</div>
+<div class="content">
+<p><strong>采集窗口</strong>：2026.11.15—11.22 ｜ <strong>覆盖方向</strong>：存储与半导体、AI/大模型推理、机器人/具身智能、新能源、生物医药 ｜ <strong>本期共 358 篇一手论文 + 110 条产业信号</strong>（arXiv 358 篇：AI/大模型 166、机器人/具身智能 118、半导体/存储 39、生物医药 21、新能源/碳中和 14；Metaso scholar+webpage 11 组查询各 10 条） ｜ <strong>采集缺口</strong>：本周 arXiv API 持续 429 限流，17 组关键词重试 4 次后仍失败，新能源（solid-state battery、energy storage、electrolyzer、carbon capture）与生物医药（antibody、gene editing、drug discovery 等）多组关键词未采到，两方向一手样本偏少（14/21 篇），不代表完整覆盖；半导体/存储的 NAND、disaggregated memory 两组同样未采到。Metaso scholar 路噪声大（混入讣告、阿拉伯语政治学等条目），已剔除。</p>
+<h2>一、本周趋势信号</h2>
+<p><strong>信号1｜「合约涨、现货跌」劈叉扩大：缺货取代涨价成为第一约束</strong></p>
+<p>TrendForce 本周口径：Q4 一般型 DRAM 合约价环比 +10~15%、NAND Flash +15~20%；PC DRAM 再环比 +13~18%、Client SSD 仅 0~5%，品类继续分化。但现货端反向：11 月机构报告指 NAND 现货自 10 月中旬累计回调约 20%，且 2027 年 Q1 合约价谈判可能推迟（11-22 凤凰科技）；出口「单位重量价值」显示 HBM 合同价并未同步上行。缺货信号更硬：三星预计 HBM 占行业 DRAM 产能比重从约 20% 升至 2027 年近 30%，原厂已初步计划 2027 年缩减 PC DRAM 供应；南亚科 10 月初已上调 DRAM 合约价最高 20%。传导到终端：大疆 11 月 13 日调价，影石 Luna 系列被传 12 月涨价；另有机构把存储需求锚定在 Agentic AI 更长上下文与更多并发推理产生的 KV 上（11-20 腾讯科技）。</p>
+<p>对方案商意味着：稀缺的是供给确定性——现货回调约 20% 是补库窗口，长协以锁量为主，并为 2027 年 Q1 谈判推迟可能造成的供应真空预留缓冲。</p>
+<p><strong>判断</strong>：12 月初 DRAMeXchange 11 月合约均价与 12 月合约价初报，验证 PC DRAM +13~18% 是否兑现、NAND 现货回调约 20% 是否收窄；影石 12 月涨价传闻是消费端传导的先行指标。</p>
+<p><strong>信号2｜KV 缓存「状态化」：从运行时开销变为可计费、需分层、要隔离的持久状态</strong></p>
+<p>本周 arXiv 最密集的命题是 KV 作为持久状态的工程化。2611.25112（TripleKV）实测 agent 工作负载 KV 工作集可达数百 GiB、远超 GPU 容量，提出三级缓存并借工具执行间隙预收取回；2611.25078（Twindex）发现主 KV 卸载到 host 后，稀疏注意力 indexer cache 反成 HBM 新瓶颈——1M token 下占每请求 HBM 的 63%（Qwen）/75%（V4.1）；2611.22746（LaFlash）用 QLC-HBF 服务编码 agent 的状态放大；2611.24071 论证缓存命中使 65,536 token 重复前缀计算成本降两个数量级以上，计费模型应随之改写。安全侧同步实证：2611.25945（BlockJack）展示跨租户 Rowhammer 式攻击 KV 页表地址转换，2611.22243 证明共享 KV 块单比特翻转即可静默改变任务结果，2611.24276 证明混淆 KV 可被恢复。工具链上，2611.19861（HBF-EventLab）给出首个基于 OCP HBF 规范的仿真器——上周 HBF 的容量/延迟取舍（2611.14776）本周进入规范与仿真阶段。</p>
+<p>对方案商意味着：企业级存储的定位从「冷层归档」升级为「KV 热分层」，销售话术从 IOPS/容量转向「分层命中率×成本×租户隔离」三轴；多租户推理云的存储安全审计成为新差异化点。</p>
+<p><strong>判断</strong>：下周 arXiv 是否出现 KV 分层方案的工业评测或国产平台复现；12 月原厂财报季看企业级 SSD 出货结构是否出现 KV/长上下文口径。</p>
+<p><strong>信号3｜推理基础设施进入「运营验证期」：从跑分到容量证明，从利用率约 50% 到能耗归因</strong></p>
+<p>产业侧，推理算力占总负载超七成、推理支出首次超过训练，年底预计占 AI 计算支出约三分之二，云厂商锁产能预付款翻倍、长约加码——需求性质从项目制变订阅制。但供给侧的矛盾在信通院口径中暴露：数据中心平均利用率约 50%。学术侧本周给出「验证与归因」工具：2611.25905 针对企业把 agentic 负载从闭源 API 迁到自有 open-weight 部署的潮流，证明重放捕获 trace 可在 95 分位复现真实会话负载，主张全生命周期验证流水线；2611.24891（Cap-and-Track）是 Meta 生产系统，以拒绝信号感知容量上限、用持久化优先队列承接超载；能耗归因上，2611.21165 证明 EPD 解耦下降频不一定降低单请求总能耗（队列反弹），2611.24496 发现 MoE expert-parallel 气泡仍占 prefill 时间 8~13%、可回收跑微调。国产侧，2611.22115（Xing4）与 2611.22844（Mirage 迁移至 Ascend 910B3）显示国产平台的 agentic 化与图优化迁移在推进。</p>
+<p>对方案商意味着：交付物转向「容量证明+能耗归因+验证流水线」；利用率约 50% 意味着 colocation、分时复用与「验证即交付」是守住毛利的新服务形态。</p>
+<p><strong>判断</strong>：12 月各云厂商产能与预付款口径、信通院年末利用率数据；arXiv 是否出现国产平台对 2611.25905 式验证流水线的复现。</p>
+<h2>二、企业级存储与算力关联研判</h2>
+<p><strong>存储技术路线</strong>：HBF 本周完成「论文→规范」跃迁——OCP HBF 规范仿真器（2611.19861）与 QLC-HBF 的 agent 场景应用（2611.22746）齐出，采购决策可从「等硬件」转为「仿真预研 host 侧行为」。KV 分层正在定义企业级存储的新产品边界：数百 GiB 工作集下，HBM 留 indexer、host/scale-up 内存池放主 KV、SSD/CXL 做三级（2611.25112、2611.25078、2611.22280、2611.21835），企业级 SSD 的「KV 热分层」定位明确。价格策略上合约涨（Q4 DRAM +10~15%）与现货跌（NAND 回调约 20%）并存，即期补库与长协锁量分账，并为 2027 Q1 谈判推迟备缓冲。</p>
+<p><strong>算力基础设施</strong>：企业自部署 open-weight agent 成为常态（2611.25905），交付口径应从容量/IOPS 改为 trace replay 验证与容量可观察（2611.24891）；桌面级 GB10 双机 TP=2 中位 1.59 倍吞吐（2611.20289）预示小型推理单元市场。国产平台 agentic 化（2611.22115）与图优化迁移（2611.22844）推进中，生态适配仍是毛利防线。</p>
+<p><strong>数据中心能效</strong>：节能抓手从芯片功耗转向调度与数据搬运——EPD 解耦下降频不一定省总能耗（2611.21165），MoE 气泡 8~13% 可回收（2611.24496），GB10 上解码耗时最大的是 logits 管线而非专家 GEMM（2611.21852），低功耗 GEMM 单元给出 26 个 INT4 负载上 76~77% 的 tile 能耗下降（2611.25617）。能效即利用率：约 50% 平均利用率意味着分时复用方案的直接市场空间。</p>
+<h2>三、关键论文速览</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>论文（arXiv ID + 日期）</th>
+<th>核心发现</th>
+<th>产业关联度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半导体/存储</td>
+<td>2611.22746（11-17）</td>
+<td>QLC-HBF 容量驱动加速编码 agent 工作流，按状态放大分配容量而非纯带宽</td>
+<td>高</td>
+</tr>
+<tr>
+<td>半导体/存储</td>
+<td>2611.19861（11-15）</td>
+<td>首个基于 OCP HBF 规范的离散事件仿真器，联合评估 host 调度、碎片写组装与 NAND 执行</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/推理·KV</td>
+<td>2611.25112（11-18）</td>
+<td>数百 GiB KV 工作集三级缓存管理，预测预取借工具执行隐藏取回延迟</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/推理·KV</td>
+<td>2611.25078（11-18）</td>
+<td>主 KV 卸至 host 后 indexer cache 成新瓶颈：1M token 占每请求 HBM 63%/75%</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/推理·安全</td>
+<td>2611.25945（11-19）</td>
+<td>BlockJack：跨租户故障攻击分页 KV 地址转换，数据面之外的控制面风险被实证</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/推理·交付</td>
+<td>2611.25905（11-19）</td>
+<td>企业 agentic 负载迁向 open-weight 自部署，trace replay 于 95 分位复现会话负载</td>
+<td>高</td>
+</tr>
+<tr>
+<td>机器人</td>
+<td>2611.24455（11-18）</td>
+<td>部署相机被碰/更换即成功率骤降，training-free 适配器回映射训练视角</td>
+<td>中</td>
+</tr>
+<tr>
+<td>机器人</td>
+<td>2611.22445（11-17）</td>
+<td>Unitree G1 自主完赛世界人形机器人运动会 100/400/1500m：赛道感知+硬件限速配速</td>
+<td>中</td>
+</tr>
+<tr>
+<td>生物医药</td>
+<td>2611.26369（11-19）</td>
+<td>13 个药物-靶点系统 Top-10 推荐 77.8%/70.1% 完全不相交，实验筛选不能依赖单一系统</td>
+<td>低</td>
+</tr>
+<tr>
+<td>新能源</td>
+<td>2611.25375（11-19）</td>
+<td>弱配位盐电解液同时达 25℃ 电导率 39.2 mS/cm 与锂迁移数 0.71，打破导电-迁移权衡</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<h2>四、副线观察</h2>
+<p><strong>机器人</strong>：主题从上周「安全机制」推进到「部署鲁棒性」——相机被碰/更换即成功率骤降（2611.24455）、外参漂移几厘米就抓错位置（2611.24360）、仿真判定器存在幻影成功与静默失败（2611.25179）、中途接管后 VLA 仍可能完成被禁止任务（2611.26239）。产业侧：星动纪元 11 月 16 日开放 XHAND 1 Pro-U 商业订单（适配 NVIDIA GEAR Lab 的 DexUMI 外骨骼），国地中心发布臂手一体灵巧手 ManuLoong，NVIDIA 在 CoRL 2026 开源 GR00T 2。验收条款应写入相机扰动恢复、安全停止与判定器审计。</p>
+<p><strong>新能源</strong>：一手样本仅 14 篇、集中于钙钛矿材料物理，唯一强信号是锂金属电解液（2611.25375，见速览）。产业侧成都光伏储能大会（PESIC 2026）11 月 17—20 日如期举行；多晶硅排产 8.72 万吨、环比 -10%、开工率约 31%，逆变器/储能端两年来首次提价 5~15%，机构预计明年全球储能市场增速或超 30%。固态电池一手论文因限流缺失，产业锚点仍是七部门规划「2027 小批量、2030 规模化」。</p>
+<p><strong>生物医药</strong>：一手 21 篇集中于单细胞与药物靶点：13 个 DTI 系统推荐高度不相交（2611.26369）提示筛选口径风险；STORM 无结构亲和力预测、tmol 将 Rosetta 力场 GPU 化并获最高 362 倍批处理加速。产业端：医保/商保双目录预计 11 月发布（124 个目录外药品谈判竞价、12 个进入商保价格协商，2027-01-01 施行）；前三季度创新药对外技术授权约 1300 亿美元、接近去年全年。</p>
+<h2>五、下周关注</h2>
+<ul>
+<li>12 月初 DRAMeXchange/集邦发布 11 月 DDR 合约均价与 12 月合约价初报：验证 PC DRAM +13~18%、Client SSD 0~5% 预测，及 NAND 现货回调约 20% 是否收窄；影石 Luna 12 月涨价传闻是否兑现（大疆已于 11 月 13 日调价）。</li>
+<li>11 月内国家医保药品目录与首版商保创新药目录发布（2027-01-01 施行）：124+12 名单落定，决定明年创新药支付与放量口径。</li>
+<li>2027 年 Q1 存储合约价谈判是否如机构所报推迟、原厂 2027 年缩减 PC DRAM 供应计划是否获官方确认——备货节奏的前置信号；arXiv 侧跟踪 OCP HBF 规范的工业评测（本周 2611.19861 已给出仿真器）。</li>
+</ul>
+<blockquote><p><strong>关键词</strong>：存储合约现货劈叉、KV 缓存状态化、推理运营验证、具身部署鲁棒性、医保商保双目录</p><p><strong>核心发现</strong>：存储缺货取代涨价，KV 缓存成为可计费、需分层的持久状态，改写企业级存储需求。</p><p><strong>产业影响</strong>：即期采购与长协分账、现货回调补库；交付转向 KV 分层方案与容量证明、能耗归因。</p></blockquote>
+
+</div>
+<div class="back"><a href="../index.html">← 返回阿森智库</a></div>
+</article>
+</html>
