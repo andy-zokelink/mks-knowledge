@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学术前沿周报 · 2026年11月第4周 — 阿森智库</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Serif SC','STSong','Songti SC',serif;background:#faf6f0;color:#3d2f2f;line-height:1.85;padding:20px}
+article{max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:40px 48px;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+h1{font-size:28px;color:#6a3e1e;margin-bottom:8px}
+.meta{color:#9b8c7c;font-size:14px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid #e8d5c4}
+.content h1{font-size:24px;color:#6a3e1e;margin:0 0 16px}
+.content h2{font-size:20px;color:#8b5e3c;margin:28px 0 12px}
+.content h3{font-size:17px;color:#6a3e1e;margin:20px 0 8px}
+.content p{margin-bottom:14px}
+.content ul,.content ol{margin-bottom:14px;padding-left:24px}
+.content li{margin-bottom:6px}
+.content blockquote{border-left:3px solid #c9a87c;padding:8px 16px;margin:16px 0;color:#6b5b5b;background:#fdf8f2;border-radius:0 6px 6px 0}
+.content code{background:#f0e8dc;padding:2px 6px;border-radius:4px;font-size:.9em}
+.content pre{background:#2d2418;color:#e8dcc8;padding:16px 20px;border-radius:8px;overflow-x:auto;margin-bottom:14px;font-size:14px;line-height:1.5}
+.content a{color:#c0392b;text-decoration:none}
+.content a:hover{text-decoration:underline}
+.content table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.content th,.content td{border:1px solid #e8d5c4;padding:8px 12px;text-align:left;font-size:14px}
+.content th{background:#fdf6ec;font-weight:600}
+.content img{max-width:100%;border-radius:8px}
+.back{margin-top:40px;padding-top:16px;border-top:1px solid #e8d5c4}
+.back a{color:#9b8c7c;font-size:14px;text-decoration:none}
+.back a:hover{color:#6a3e1e}
+@media(max-width:600px){
+  article{padding:24px 20px}
+  h1{font-size:22px}
+  .content table{font-size:12px}
+}
+</style>
+<article>
+<h1>学术前沿周报 · 2026年11月第4周</h1>
+<div class="meta">学术前沿周报 · 2026-11-29 · 阿森智库</div>
+<div class="content">
+<p><strong>采集窗口</strong>：2026.11.22—11.29 ｜ <strong>覆盖方向</strong>：AI/大模型、机器人/具身智能、半导体/存储、新能源/碳中和、生物医药 ｜ <strong>本期共 363 篇一手论文 + 110 条产业信号</strong>（arXiv 363 篇：AI/大模型 118、机器人/具身智能 129、半导体/存储 71、新能源/碳中和 23、生物医药 22；Metaso 11 组查询各 10 条，scholar 与 webpage 并行）｜ <strong>采集缺口</strong>：arXiv API 本周持续 429 限流，NAND、3D NAND、固态电池、锂金属、电解槽、碳捕集、基因编辑、细胞治疗等多组关键词重试后仍返回 0 条，新能源（23 篇）与生物医药（22 篇）一手样本偏薄，仅代表部分覆盖；Metaso scholar 路噪声较大，混入讣告、阿拉伯语政治学论文、期刊目录与会议摘要集，已剔除，相关主题信噪比低于前几周。</p>
+<h2>一、本周趋势信号</h2>
+<p><strong>信号1｜存储劈叉第三周未收敛：现货回调约 20% 与合约 +13~28% 并存，新增品类内劈叉</strong></p>
+<p>现货端，NAND 现货价自 10 月中旬累计回调约 20%；合约端，TrendForce 预测 Q4 一般型 DRAM 环比 +10~15%、含 HBM 整体 +15~20%、NAND +15~20%、企业级 SSD 单项 +23~28%。11 月内 Q4 DRAM 合约涨幅预测由 +3~8% 被上修至 +10~15%，全年 DRAM 涨幅预测维持 250~280%、NAND 200~250%。缺口侧：2026 年全球 DRAM 供应缺口约 4.9%、NAND 约 4.2%，为近 15 年最深；HBM 产能缺口 50~60%。本周边际增量是品类内劈叉：Client SSD 合约价 Q4 仅 +0~5%，与企业级 SSD 的 +23~28% 形成约 20 个百分点的剪刀差——原厂产能押向 AI 相关品类，消费级涨不动、企业级降不下来。</p>
+<p><strong>判断</strong>：12 月初 DRAMeXchange 11 月合约均价与 12 月合约价初报，重点看 Client SSD 会否跌破 0%：若跌破而企业级守住 +20% 以上，2027 年框架谈判应按品类分轨锁价，企业级库存优先于消费级锁定。</p>
+<p><strong>信号2｜KV「状态化」的工具链本周成形：无损压缩 0.71×、ZNS 盘内去重、HBF 近存计算三线发布</strong></p>
+<p>11/22 期把 KV 缓存定义为「状态化」资源，本周论文给出管理它的工具链。压缩侧：<code>2611.32954</code> 对 BF16 KV 做按头两段 3-bit 编码，无损存至原始大小的 0.71（9 个模型实测），FP8 KV 为 0.85~0.87，在 GPU 池与 SSD 卸载层同时生效且不改 KV 值。去重侧：<code>2611.29273</code> 是首个 ZNS SSD 盘内去重架构——ZNS 的 append-only 合约使去重元数据成为 append-only 日志、指纹按 zone 索引，绕开页级 FTL 与全局指纹索引在 ZNS 上的失效。执行侧：<code>2611.29901</code> 将 HBF 上的注意力与专家计算同 GPU 计算跨 agent 重叠，端到端延迟降 48.92~66.60%、吞吐至 2.98×、每 token 能耗最多降 64.48%，磨损仿真显示 HBF 寿命 +46%。三篇的共同点：把利用效率当第一指标，而非继续堆容量。</p>
+<p><strong>判断</strong>：下周看两点——LoomKV 式无损压缩是否进入开源推理引擎主线，三大存储原厂财报口径是否出现 ZNS/去重产品措辞；任一出现，企业级 SSD 的竞争维度从带宽与耐久正式扩到「盘内数据缩减率」。</p>
+<p><strong>信号3｜灵巧手跨过密度拐点：21 自由度直驱手与 6 项国标落地，合成数据开始替代遥操作</strong></p>
+<p>产业侧：11/9 一款 21 自由度直驱灵巧手发布，整手 750g、指尖额定出力 10N、重复定位精度 ±0.05mm、最小开合 0.5s；11/27 高交会期间一款上市公司 TH 系列灵巧手发布；新发布的全身控制模型 Anchor 1 将运动跟踪误差降低 30~80%；11 月新增 6 项人形机器人国家标准，覆盖灵巧操作、双臂操作、移动作业与长序列任务。2026 GEIA 具身智能创新周的公开讨论中，灵巧手约占人形机器人整机价值 17~20%。学术侧：<code>2611.34884</code> 让手指级意图可表达、可执行，<code>2611.33144</code> 用编码智能体写程序化策略、零演示数据，<code>2611.34287</code> 放出 340 条全合成演示（32,340 帧，视频生成 + 轨迹恢复，300 条通过质检，预训练策略微调初步可行）。合成数据若成立，「遥操作稀缺」这一瓶颈将被绕过，数据采集环节直接变成推理算力消耗。</p>
+<p><strong>判断</strong>：12 月观察已发布灵巧手的开售价与订单披露，并看 arXiv 是否出现超过 32,340 帧的合成演示集；任一出现，灵巧手供应链进入放量前夜，对影像设备与工业客户的存储需求是新的增量面。</p>
+<h2>二、企业级存储与算力关联研判</h2>
+<p><strong>存储技术路线</strong></p>
+<p>本周 71 篇半导体/存储论文的一条清晰路线是把去重、压缩、近存计算下沉到介质层：ZNS 盘内去重（<code>2611.29273</code>）、KV 无损压缩至 0.71×（<code>2611.32954</code>）、HBF 近存计算（<code>2611.29901</code>）。对方案商意味着：企业级 SSD 的差异化从裸容量与顺序带宽转向「盘内数据缩减率」与「推理引擎调度参与度」；应新增「ZNS+盘内去重」「无损 KV 压缩+分层放置」两类组合方案，报价口径从裸容量改为有效容量，售前以 0.71× 与去重率为客户算总拥有成本。</p>
+<p><strong>算力基础设施</strong></p>
+<p>MoE 推理的存储压力集中爆发：<code>2611.31869</code> 以专家 rank 为单位给 GPU 驻留定价，<code>2611.33542</code> 区分 prefill 计算密集与 decode 内存密集分别做 rank 平衡；产业侧推理算力需求已达训练的 4~5 倍、推理市场超 3000 亿元。对方案商意味着：客户采购 MoE 服务时，「专家权重放哪一层」成为与 GPU 选型并列的决策项；交付物从「整机+盘」升级为「专家权重分层放置方案+带宽预算」，售前须能回答把哪个专家放 NVMe、哪个放 DRAM。</p>
+<p><strong>数据中心能效</strong></p>
+<p><code>2611.31509</code> 以 3.3~6.6% 活动误差、3.0~6.8% A100 能量误差解析训练/推理能耗且零 workload 拟合；<code>2611.31737</code> 把 DVFS 热管理与 MoE 精度分配联动；<code>2611.29906</code> 把电压穿越纳入数据中心功率封顶约束。对方案商意味着：11/8 提出的「每 token 成本证明」有了开源工具可交付——把 TokenJoule 式测算写进售前材料，可将 SSD 待机功耗与介质带宽计入客户总能耗模型；数据中心储能与断电恢复场景（<code>2611.30978</code>）是新增的交叉销售入口。</p>
+<h2>三、关键论文速览</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>论文（arXiv ID + 日期）</th>
+<th>核心发现</th>
+<th>产业关联度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储/SSD</td>
+<td><code>2611.29273</code>（11/22）</td>
+<td>首个 ZNS 盘内去重架构，元数据改 append-only 日志、指纹按 zone 索引</td>
+<td>高</td>
+</tr>
+<tr>
+<td>存储/内存</td>
+<td><code>2611.29901</code>（11/23）</td>
+<td>HBF 近存计算使多 agent 推理延迟降 48.92~66.60%、HBF 寿命 +46%</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/推理</td>
+<td><code>2611.32954</code>（11/24）</td>
+<td>KV 无损压缩：BF16 存至原始 0.71，GPU 池与 SSD 层同时生效</td>
+<td>高</td>
+</tr>
+<tr>
+<td>AI/MoE</td>
+<td><code>2611.31869</code>（11/24）</td>
+<td>按专家 rank 给 GPU 驻留定价，压缩 MoE 的存储与传输成本</td>
+<td>中</td>
+</tr>
+<tr>
+<td>AI/能效</td>
+<td><code>2611.31509</code>（11/23）</td>
+<td>训练推理能耗解析模型，活动误差 3.3~6.6%、A100 能量误差 3.0~6.8%</td>
+<td>高</td>
+</tr>
+<tr>
+<td>存储/检索</td>
+<td><code>2611.32908</code>（11/24）</td>
+<td>按过滤匹配数分配 SSD 读取次数，避免向量检索浪费 I/O</td>
+<td>高</td>
+</tr>
+<tr>
+<td>机器人</td>
+<td><code>2611.34287</code>（11/25）</td>
+<td>340 条全合成演示、32,340 帧替代遥操作，300 条通过质检</td>
+<td>中</td>
+</tr>
+<tr>
+<td>机器人</td>
+<td><code>2611.33794</code>（11/25）</td>
+<td>密封评委框架分离评委误差与迁移差，证伪自改进假增益</td>
+<td>中</td>
+</tr>
+<tr>
+<td>新能源</td>
+<td><code>2611.34699</code>（11/25）</td>
+<td>磁力计非侵入定位锂电内部漏电流，两块压痕损伤电池均被检出</td>
+<td>中</td>
+</tr>
+<tr>
+<td>生物医药</td>
+<td><code>2611.34247</code>（11/25）</td>
+<td>6 个开源 LLM 预测新靶点首试，不检索时仅与历史基线相当</td>
+<td>中</td>
+</tr>
+</tbody>
+</table>
+<h2>四、本周一句话总结</h2>
+<p>存储劈叉未收敛（合约 +13~28%、现货 -20%），推理侧以无损压缩、ZNS 去重、HBF 近存计算回应：介质越贵，利用率越值钱。</p>
+<h2>五、月末战略深挖</h2>
+<p><strong>本月主线回顾</strong></p>
+<p>11 月主线三次转换。11/1：「分层缓存前提不再成立，重新做数据布局」；11/8：「定价权转向介质」——企业级 SSD 涨幅居首、存储占整机 BOM 首超 SoC；11/15：头部 GPU 厂商 CEO 辞任使「路线图确定性」成为风险资产，存储转为结构性错配；11/22：劈叉扩大、缺货取代涨价，KV 被定义为可计费的「状态化」资源。本周第三次转换：劈叉三周未收敛（现货约 -20% 对合约 +13~28%），需求侧不再争论涨价持续性，转而以无损压缩（0.71×）、ZNS 去重、HBF 近存计算对冲介质成本；11/24 CEO 复职部分回撤第三周风险定价。月底结论：介质稀缺已成 2027 前提，效率工具链是需求侧唯一自主变量。</p>
+<p><strong>可行动判断</strong></p>
+<ul>
+<li><strong>P0｜采购负责人</strong>：本周内完成 2027 年度企业级 SSD 与服务器 DRAM 的「服务器相关/消费级」分轨锁量报价单，锚点用企业级 SSD 合约 +23~28% 与 Client SSD 仅 +0~5% 的品类内劈叉、2026 年 DRAM/NAND 缺口 4.9%/4.2%（近 15 年最深）。判据：12 月初 DRAMeXchange 11 月合约均价，若企业级涨幅继续高于消费级 15 个百分点以上，立即执行长协锁量。</li>
+<li><strong>P1｜方案架构师</strong>：本周将 LoomKV（<code>2611.32954</code>，0.71×）与 LiZoneDedup（<code>2611.29273</code>）做成可演示的「KV 卸载+盘内去重」样例，供 12 月客户提案使用；报价口径改为「有效容量+数据缩减率」。判据：12 月首个客户技术窗口是否接受该口径替代裸容量。</li>
+<li><strong>P1｜市场负责人</strong>：本周核对影像设备与工业客户中已布局灵巧手、机器人视觉产线的名单，评估其视觉-触觉数据采集对本地存储带宽与写入量的需求，形成 12 月触达名单。判据：12 月是否出现已发布灵巧手的开售价或量产订单信息。</li>
+</ul>
+<p><strong>下月关注</strong></p>
+<p>12 月初 DRAMeXchange 11 月合约均价与 12 月合约价初报：Client SSD 会否跌破 0%、NAND 现货约 -20% 是否收窄；12 月中下旬三大存储原厂季度财报与 2027 年位元供给指引，看企业级 SSD 出货口径是否出现 KV、长上下文措辞；12 月内已发布灵巧手的开售价与订单披露。</p>
+<h2>六、本期判断校准</h2>
+<p>信号1 与 11/22「劈叉扩大」同向加强，新增缺口测算与品类内劈叉；信号2 是 11/22「KV 状态化」的工具链落地；信号3 与 11/1「务实化」同向。首次新信号：11/24 头部 GPU 厂商创始人 CEO 复职、单日市值 +31.48%，部分回撤 11/15「路线图确定性成风险资产」判断——治理波动已真实发生，属定价修复而非风险消失。不确定：NAND 现货/合约劈叉方向未定，12 月初初报前不排除双向收敛。</p>
+</div>
+<div class="back"><a href="../index.html">← 返回首页</a></div>
+</article>
+</html>
